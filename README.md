@@ -1,20 +1,17 @@
 # Backend DysPlay
 
-Fonctions serverless (deploiement type Vercel) :
+## Déploiement Render (proxy OCR Mistral)
 
-- create-checkout-session.js : Stripe checkout (existant)
-- ocr.js : proxy OCR Mistral pour DysPlay
+1. https://dashboard.render.com -> New Web Service -> connecter ce repo
+   (render.yaml configure le reste : runtime Node, plan free, build npm install, start npm start)
+2. Variable d environnement : MISTRAL_API_KEY = clé depuis https://console.mistral.ai
+3. URL obtenue : https://dysplay-backend.onrender.com/api/ocr
+4. La copier dans OCR_API dans js/app.js de DysPlay
 
-## ocr.js
+CORS limité a https://locationscime-stack.github.io
+Note : le plan free Render met le service en veille apres ~15 min sans requete ; la 1re requete peut prendre ~30s de reveil.
 
-POST { image: dataUrl } -> { text }
-
-La cle API Mistral est lue dans la variable d environnement MISTRAL_API_KEY (jamais dans le code).
-
-### Deployer
-1. Importer ce repo dans Vercel (ou l ajouter au projet existant).
-2. Variable d environnement : MISTRAL_API_KEY = cle depuis https://console.mistral.ai
-3. L endpoint devient : https://<ton-projet>.vercel.app/api/ocr
-4. Copier cette URL dans OCR_API dans js/app.js de DysPlay.
-
-CORS limite a https://locationscime-stack.github.io.
+## Fichiers
+- server.js : serveur Express (/api/ocr)
+- ocr.js : version serverless (Vercel), alternative
+- create-checkout-session.js : Stripe checkout
